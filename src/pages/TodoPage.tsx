@@ -9,6 +9,7 @@ import { FlatList,
     KeyboardAvoidingView, 
     Platform,
 } from "react-native";
+import { useCounter } from "../hooks/useCounter";
 
 
 type Tarefa = {
@@ -21,14 +22,16 @@ type Props = {
     onBack: () => void;
 }
 
-
-
 export default function TodoPage(){
     const [tarefas, setTarefas] = useState<Tarefa[]>([
         {id: 1, texto: 'Estudar useState', concluido: false},
         {id: 2, texto: 'Estudar useEffect', concluido: true},
         {id: 3, texto: 'Estudar useMemo', concluido: false},
     ])
+
+
+    const {count} = useCounter(10)
+
 
     const [texto, setTexto] = useState('')
 
